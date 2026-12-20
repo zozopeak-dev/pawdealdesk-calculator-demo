@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Online pet pharmacy order cost estimator: 1-800-PetMeds vs PetCareRx</title>
+<meta name="description" content="Enter each store's own cart and see estimated coupon savings and shipping at 1-800-PetMeds and PetCareRx. Unknown terms are flagged instead of guessed.">
+<style>
+:root{--teal:#0b4f4a;--amber:#f59e0b;--bg:#fbf8f3}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:var(--bg);color:#222;line-height:1.55}
+main{max-width:980px;margin:0 auto;padding:28px 16px}
+h1{color:var(--teal);font-size:30px;margin:0 0 8px;line-height:1.2}h2{color:var(--teal);font-size:22px;margin:26px 0 8px}h3{margin:0 0 8px;color:var(--teal)}
+.note{border:1px solid var(--amber);background:#fff7e6;padding:12px;border-radius:8px;font-size:15px;margin:14px 0}
+.card{background:#fff;border:1px solid #e6dfd2;border-radius:12px;padding:16px;margin:12px 0}
+label{display:block;font-weight:600;margin:10px 0 4px}.hint{font-weight:400;color:#555;font-size:13px}
+input[type=number],select{width:100%;padding:8px;font-size:16px;border:1px solid #bbb;border-radius:6px;background:#fff}
+.chk{font-weight:400;display:flex;gap:8px;align-items:flex-start;margin:8px 0}.chk input{margin-top:5px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}@media(max-width:700px){.grid{grid-template-columns:1fr}}
+.terms{background:#f4f1ea;border-radius:6px;padding:8px;font-size:14px;margin:6px 0}
+.row{display:flex;justify-content:space-between;gap:10px;padding:3px 0;border-bottom:1px dashed #eee}.total{font-size:21px;font-weight:700;border:0;padding-top:8px}
+.small{font-size:14px;color:#555}.unk{color:#8a5a00;font-weight:600}.warn{background:#fff3cd;border:1px solid #e0b100;padding:8px;border-radius:6px;font-size:14px;margin:8px 0}
+table{border-collapse:collapse;width:100%;font-size:14px;background:#fff}th,td{border:1px solid #e6dfd2;padding:6px;text-align:left;vertical-align:top;overflow-wrap:anywhere}th{background:#e8f1ef;color:var(--teal)}
+footer{margin-top:36px;border-top:1px solid #ddd;padding-top:14px;font-size:14px;color:#444}
+#verdict{font-weight:600;margin:10px 0}
+</style></head><body><main>
+<h1>Pet pharmacy order cost estimator</h1>
+<p>Enter each store's own cart. The tool applies a historical set of sample shipping and coupon rules. Where a rule is unclear or you need to tell the tool something, it says "unknown" and does not guess. It is a planning estimate, not a quote.</p>
+<div class="note"><strong>Archived demo.</strong> Shipping rules and coupon examples were recorded on November 24, 2026 and have not been refreshed. Do not use this demo as a current price or eligibility check. Verify your cart at checkout.</div>
+
+<div class="grid" id="inputs"></div>
+
+<div class="card">
+<label for="basis">1-800-PetMeds free-shipping basis <span class="hint">The store says "orders over $49" and does not say whether that is before or after a coupon. Choose how to treat it.</span></label>
+<select id="basis"><option value="">Not chosen (flag as unknown if it changes the result)</option><option value="before">Before coupon</option><option value="after">After coupon</option></select>
+<label class="chk"><input type="checkbox" id="same"><span>Both carts hold the same items, so totals can be compared</span></label>
+</div>
+
+<div class="grid" id="results" aria-live="polite"></div>
+<div id="verdict" aria-live="polite"></div>
+<div class="note" id="resultnote">Not included: taxes, membership fees, autoship discounts, manufacturer rebates, and some shipping destinations. Current store offers and eligibility may differ from this demo.</div>
+
+<h2>Drawbacks to know</h2>
+<ul>
+<li>Not included: sales tax, prescription fees, and store points or credits (except PetCareRx points you enter).</li>
+<li>Sample coupon terms came from a third-party listing and were not verified with the merchant. Exclusions can remove items from a discount, so enter only the eligible subtotal, or use the discount your cart shows.</li>
+<li>Each store may price the same item differently, so enter each store's own cart total.</li>
+<li>Prescription items cannot be returned once shipped. This is not medical advice; ask your vet.</li>
+</ul>
+
+<h2>Where the rules come from</h2>
+<table><tr><th>Item</th><th>1-800-PetMeds</th><th>PetCareRx</th></tr>
+<tr><td>Free standard shipping</td><td>"Free shipping only applies to US orders over $49 and excludes refrigerated items." The page does not say if that is before or after discounts.</td><td>"Standard Shipping will be free on all orders over $48 (after any discounts/coupons applied) and less than 60 pounds." Also: "Free shipping offers are applied after discounts and PetCareRx Points Usage."</td></tr>
+<tr><td>Standard shipping otherwise</td><td>$6.99 on orders under $49 (exactly $49 is not stated, so the tool marks it unknown)</td><td>$5.99 on orders below $48 (waived for PetPlus members, not modeled); orders over 60 lb ship at carrier rates based on weight. Free standard shipping needs "over $48" and "less than 60 pounds"; exactly $48 or exactly 60 lb is not stated, so the tool marks it unknown.</td></tr>
+<tr><td>Exact shipping</td><td>"Displayed on final page before order confirmation"</td><td>Shown at checkout</td></tr></table>
+<p class="small">Read 2026-11-24 from <a href="https://www.1800petmeds.com/shiprate.html">1800petmeds.com/shiprate.html</a> and <a href="https://www.petcarerx.com/customerservice/orderingshipping.aspx">petcarerx.com/customerservice/orderingshipping.aspx</a>. PetCareRx also says codes and sale prices cannot be combined and discounts do not apply on certain items (<a href="https://www.petcarerx.com/customerservice/discountspromotions.aspx">discounts and promotions</a>). Coupons: Takedeals listings last checked 2026-11-24, terms as listed, not verified with the merchant. Confirm the offer at checkout.</p>
+
+<footer>This demonstration has no affiliate or checkout links and makes no network requests. It is not medical advice.</footer>
+</main>
+<script>
+// Takedeals listings, last checked 2026-11-24. Terms as listed, not verified with the merchant.
+var STORES={
+ pm:{name:"1-800-PetMeds",freeOver:49,ship:6.99,
+  coupons:[
+   {id:"none",label:"No coupon",type:"none",terms:""},
+   {id:"NTF",label:"NTF: 20% off, up to $30",type:"pct",pct:20,cap:30,firstOnly:true,terms:"Listing: Get 20% off up to $30. New customers only, exclusions apply."},
+   {id:"FOOD35",label:"FOOD35: 35% off",type:"pct",pct:35,cap:null,firstOnly:false,terms:"Listing: Save 35% with code FOOD35. Excludes Merck products."},
+   {id:"PETS",label:"PETS: up to $20 off",type:"manual",terms:"Listing: Save up to $20 off sitewide, AutoShip not required. The amount you get depends on the cart, so enter the discount your cart shows."}
+  ]},
+ pc:{name:"PetCareRx",freeOver:48,ship:5.99,
+  coupons:[
+   {id:"none",label:"No coupon",type:"none",terms:""},
+   {id:"CARE25",label:"CARE25: 25% off",type:"pct",pct:25,cap:null,firstOnly:true,terms:"Listing: Save 25% off your order. First-time customer only. The store says discounts do not apply on certain items and codes cannot be combined."}
+  ]}
+};
+function num(v){if(v===""||v==null)return null;var n=parseFloat(v);return isNaN(n)||n<0?null:n}
+// Merchant wording: "over $X" => free, "under/below $X" => paid, exactly $X is not stated => null (unknown)
+function thr(v,line){return v>line?true:(v<line?false:null)}
+function r2(n){return Math.round(n*100)/100}
+function money(n){return "$"+n.toFixed(2)}
+// in: {sub, first:'yes'|'no'|'unsure', coupon, allEligible:bool, eligible, manualDisc, flagA (pm: refrigerated / pc: over60), shipOverride, points (pc), basis (pm)}
+function calcStore(key,i){
+ var s=STORES[key],c=s.coupons.filter(function(x){return x.id===i.coupon})[0]||s.coupons[0],unk=[],notes=[];
+ var sub=num(i.sub);
+ if(sub===null)return {name:s.name,unknown:["Enter this store's cart subtotal."],total:null};
+ var disc=0,discKnown=true;
+ if(c.type!=="none"){
+  if(c.firstOnly&&i.first==="no"){notes.push(c.id+" is listed for first-time customers only, so it is not applied.");}
+  else if(c.firstOnly&&i.first==="unsure"){discKnown=false;unk.push("Tell us if you are a first-time customer at "+s.name+" ("+c.id+" is first-time only).");}
+  else {
+   var man=num(i.manualDisc);
+   if(c.type==="manual"){ if(man===null){discKnown=false;unk.push("Enter the discount your "+s.name+" cart shows for "+c.id+" (the listing says only \"up to\").");} else disc=Math.min(man,sub);}
+   else {
+    var el=i.allEligible?sub:num(i.eligible);
+    if(man!==null){disc=Math.min(man,sub);notes.push("Using the discount you entered from your cart.");}
+    else if(el===null){discKnown=false;unk.push("Enter the eligible subtotal (items the code applies to) or the discount your cart shows for "+c.id+", or tick that all items are eligible.");}
+    else { el=Math.min(el,sub); disc=el*c.pct/100; if(c.cap!=null&&disc>c.cap)disc=c.cap; }
+   }
+  }
+ }
+ disc=r2(disc);
+ var shipKnown=true,ship=0,free=false,so=num(i.shipOverride);
+ if(so!==null){ship=so;notes.push("Shipping is the amount you entered from your cart.");}
+ else if(key==="pm"){
+  if(i.flagA){shipKnown=false;unk.push("Refrigerated items are excluded from free shipping and the shipping cost is not posted. Enter the shipping your cart shows.");}
+  else {
+   var beforeFree=thr(sub,s.freeOver), afterFree=discKnown?thr(r2(sub-disc),s.freeOver):undefined;
+   var f=i.basis==="before"?beforeFree:(i.basis==="after"?afterFree:undefined);
+   if(f===undefined&&i.basis===""){ if(discKnown&&beforeFree!==null&&beforeFree===afterFree){f=beforeFree;} else {f=null;shipKnown=false;unk.push("The store does not say whether the $49 line is before or after a coupon, and the answer changes the shipping here (or the amount is exactly $49, which the store does not classify). Choose a basis above or enter the shipping from your cart.");} }
+   else if(f===null){shipKnown=false;unk.push("The amount is exactly $49. The store says free \"over $49\" and $6.99 \"under $49\", so this case is not stated. Enter the shipping from your cart.");}
+   else if(f===undefined){shipKnown=false;}
+   if(shipKnown&&typeof f==="boolean"){free=f;ship=f?0:s.ship;}
+  }
+ } else {
+  if(i.weight==="o"){shipKnown=false;unk.push("Orders over 60 lb ship at carrier rates by weight. Enter the shipping your cart shows.");}
+  else if(i.weight==="e"){shipKnown=false;unk.push("Exactly 60 lb: the store says free shipping for \"less than 60 pounds\" and carrier rates for \"over 60lbs\", so 60 lb is not covered. Enter the shipping your cart shows.");}
+  else if(!discKnown){shipKnown=false;}
+  else { var pts=num(i.points)||0; var after=r2(sub-disc-pts); var t=thr(after,s.freeOver);
+   if(t===null){shipKnown=false;unk.push("The amount after discounts and points is exactly $48. The store says free \"over $48\" and $5.99 \"below $48\", so this case is not stated. Enter the shipping your cart shows.");}
+   else if(t){free=true;ship=0;}
+   else if(i.member==="yes"){ship=0;notes.push("PetPlus member: the store says the $5.99 standard shipping is waived. The membership itself and its cost are not modeled.");}
+   else if(i.member==="no"){ship=s.ship;}
+   else {shipKnown=false;unk.push("Tell us if you are a PetCareRx PetPlus member: the store waives the $5.99 below $48 for members, so this changes the result.");}
+  }
+ }
+ var ptsUsed=(key==="pc")?(num(i.points)||0):0;
+ var total=(discKnown&&shipKnown)?r2(sub-disc-ptsUsed+ship):null;
+ return {name:s.name,sub:sub,disc:discKnown?disc:null,ship:shipKnown?ship:null,free:free&&shipKnown&&so===null,total:total,unknown:unk,notes:notes,pts:(key==="pc"?(num(i.points)||0):0)};
+}
+function compare(a,b,same){
+ if(a.total===null||b.total===null)return {winner:null,msg:"No definitive winner yet: at least one store has an unknown value (see the notes in each card)."};
+ if(!same)return {winner:null,msg:"Tick \"Both carts hold the same items\" to compare totals. Different items make the totals not comparable."};
+ if(a.total===b.total)return {winner:null,msg:"The two estimates are equal."};
+ var w=a.total<b.total?a:b;return {winner:w.name,msg:w.name+" comes out "+money(Math.abs(a.total-b.total))+" lower on these inputs, before tax."};
+}
+function storeInputs(key){
+ var s=STORES[key],id=key;
+ var h='<div class="card"><h3>'+s.name+'</h3>'+
+ '<label for="'+id+'sub">Cart subtotal at '+s.name+' before coupon (US$)</label><input id="'+id+'sub" type="number" min="0" step="0.01" inputmode="decimal" placeholder="e.g. 60.00">'+
+ '<label for="'+id+'first">First-time customer at '+s.name+'?</label><select id="'+id+'first"><option value="unsure">Not sure</option><option value="yes">Yes</option><option value="no">No</option></select>'+
+ '<label for="'+id+'cp">Coupon</label><select id="'+id+'cp"></select><div class="terms" id="'+id+'terms"></div>'+
+ '<label class="chk"><input type="checkbox" id="'+id+'all"><span>All items in my cart are eligible for the coupon</span></label>'+
+ '<label for="'+id+'el">Eligible subtotal <span class="hint">Items the code applies to (leave blank if you tick all items)</span></label><input id="'+id+'el" type="number" min="0" step="0.01" inputmode="decimal">'+
+ '<label for="'+id+'man">Discount your cart shows (optional) <span class="hint">Overrides the estimate. Required for PETS.</span></label><input id="'+id+'man" type="number" min="0" step="0.01" inputmode="decimal">'+
+ (key==="pm"?'<label class="chk"><input type="checkbox" id="pmflag"><span>Order includes refrigerated items</span></label>':'<label for="pcw">Package weight</label><select id="pcw"><option value="u">Under 60 lb</option><option value="e">Exactly 60 lb</option><option value="o">Over 60 lb</option></select><label for="pcmem">PetCareRx PetPlus member?</label><select id="pcmem"><option value="unsure">Not sure</option><option value="no">No</option><option value="yes">Yes</option></select><label for="pcpts">PetCareRx points used (US$, optional)</label><input id="pcpts" type="number" min="0" step="0.01" inputmode="decimal">')+
+ '<label for="'+id+'ship">Shipping your cart shows (optional) <span class="hint">Overrides the posted rate</span></label><input id="'+id+'ship" type="number" min="0" step="0.01" inputmode="decimal">'+
+ '</div>';return h;
+}
+function g(i){return document.getElementById(i)}
+function read(key){return {sub:g(key+"sub").value,first:g(key+"first").value,coupon:g(key+"cp").value,allEligible:g(key+"all").checked,eligible:g(key+"el").value,manualDisc:g(key+"man").value,shipOverride:g(key+"ship").value,flagA:key==="pm"?g("pmflag").checked:false,weight:key==="pc"?g("pcw").value:"",member:key==="pc"?g("pcmem").value:"",points:key==="pc"?g("pcpts").value:"",basis:g("basis").value}}
+function card(r){
+ var h='<div class="card"><h3>'+r.name+'</h3>';
+ if(r.sub!==undefined){
+  h+='<div class="row"><span>Subtotal</span><span>'+money(r.sub)+'</span></div>'+
+  '<div class="row"><span>Coupon</span><span>'+(r.disc===null?'<span class="unk">unknown</span>':'-'+money(r.disc))+'</span></div>'+
+  '<div class="row"><span>Shipping</span><span>'+(r.ship===null?'<span class="unk">unknown</span>':(r.free?'Free':money(r.ship)))+'</span></div>'+
+  '<div class="row total"><span>Estimated total</span><span>'+(r.total===null?'<span class="unk">unknown</span>':money(r.total))+'</span></div>';
+ }
+ r.unknown.forEach(function(u){h+='<div class="warn">'+u+'</div>'});
+ (r.notes||[]).forEach(function(u){h+='<div class="small">'+u+'</div>'});
+ if(r.sub!==undefined)h+='<div class="small">Before tax.</div>';
+ return h+'</div>';
+}
+function render(){
+ ["pm","pc"].forEach(function(k){var c=STORES[k].coupons.filter(function(x){return x.id===g(k+"cp").value})[0];g(k+"terms").textContent=c.terms||"No coupon selected."});
+ var a=calcStore("pm",read("pm")),b=calcStore("pc",read("pc"));
+ g("results").innerHTML=card(a)+card(b);
+ var cmp=compare(a,b,g("same").checked);g("verdict").textContent=cmp.msg;
+}
+g("inputs").innerHTML=storeInputs("pm")+storeInputs("pc");
+["pm","pc"].forEach(function(k){STORES[k].coupons.forEach(function(c){var o=document.createElement("option");o.value=c.id;o.textContent=c.label;g(k+"cp").appendChild(o)})});
+document.addEventListener("input",render);document.addEventListener("change",render);
+var q=new URLSearchParams(location.search);q.forEach(function(v,k){var e=g(k);if(!e)return;if(e.type==="checkbox")e.checked=v==="1";else e.value=v});
+render();
+</script></body></html>
